@@ -27,7 +27,7 @@ async function generateColoringPageImage(
   client: OpenAI,
   prompt: string
 ): Promise<{ buffer: Buffer } | { error: string }> {
-  const model = process.env.OPENAI_IMAGE_MODEL || "gpt-image-1";
+  const model = process.env.OPENAI_IMAGE_MODEL || "gpt-image-2";
   const gptImage = isGptImageModel(model);
 
   const fullPrompt = `Create a black-and-white LINE ART coloring book page (to be printed and colored in with crayons or markers) of: ${prompt}.

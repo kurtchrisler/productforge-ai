@@ -406,7 +406,7 @@ export async function generateCoverImage(
   if (!client) return { error: "No OpenAI API key on file." };
 
   const meta = PRODUCT_TYPES[type];
-  const model = process.env.OPENAI_IMAGE_MODEL || "gpt-image-1";
+  const model = process.env.OPENAI_IMAGE_MODEL || "gpt-image-2";
   const gptImage = isGptImageModel(model);
 
   const prompt = `Design a bold, professional, high-converting DIGITAL PRODUCT COVER for a ${meta.label.toLowerCase()} called "${content.title}"${content.subtitle ? ` — "${content.subtitle}"` : ""}.
@@ -458,12 +458,12 @@ Do not include any watermark, logo, placeholder text, or "Lorem Ipsum" — every
   } catch (err) {
     console.error("Cover image generation failed:", err);
     const message = err instanceof Error ? err.message : "Image generation failed.";
-    // gpt-image-1 requires the OpenAI org to complete identity verification —
+    // gpt-image-2 requires the OpenAI org to complete identity verification —
     // a very common first-run failure — so call that out specifically.
     if (/organization.*verif|verify.*organization/i.test(message)) {
       return {
         error:
-          "Your OpenAI organization needs to complete identity verification before it can use gpt-image-1 (see platform.openai.com/settings/organization/general).",
+          "Your OpenAI organization needs to complete identity verification before it can use gpt-image-2 (see platform.openai.com/settings/organization/general).",
       };
     }
     return { error: message };
